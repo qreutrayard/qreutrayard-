@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>qreutrayard — Bedrock Client</title>
+<style>
+:root{--bg:#0d0b12;--panel:#171320;--panel2:#201a2d;--line:#342844;--purple:#a879ff;--purple2:#7546c8;--text:#f4efff;--muted:#aaa0ba;--green:#8ee6b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#382057 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 18px;border-bottom:1px solid var(--line);background:#100d18cc;position:sticky;top:0;backdrop-filter:blur(14px);z-index:2}
+.wrap{max-width:920px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#bd98ff,#6334a7);display:grid;place-items:center;color:#120d1d;font-weight:900;font-size:21px;box-shadow:0 8px 28px #8b58dc55}.brand h1{margin:0;font-size:21px;letter-spacing:.5px}.sub{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:3px}
+nav{display:flex;gap:8px;overflow:auto;margin-top:18px}nav button,.btn{border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:var(--panel);color:var(--text);font-weight:650;cursor:pointer;white-space:nowrap}nav button.active,.btn.primary{background:var(--purple2);border-color:#a879ff;color:white}
+main{max-width:920px;margin:auto;padding:22px 16px 50px}.hero{padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,#211831,#15111e);margin-bottom:18px}.eyebrow{color:#c5a6ff;font-size:11px;letter-spacing:2px;font-weight:800}.hero h2{font-size:28px;margin:8px 0}.hero p{color:var(--muted);line-height:1.55;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.card h3{margin:0 0 7px;font-size:16px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.tag{display:inline-block;margin-top:10px;padding:5px 8px;border-radius:8px;background:#2c2140;color:#d9c5ff;font-size:11px;font-weight:700}.status{color:var(--green)}.section{margin:22px 0 12px;font-size:17px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pack{display:flex;align-items:flex-start;gap:12px}.packicon{width:38px;height:38px;border-radius:11px;background:#2b2040;display:grid;place-items:center;color:#c6a6ff;font-weight:900;flex-shrink:0}.pack small{display:block;color:var(--muted);margin-top:4px}.packlist{display:grid;gap:9px}.packitem{padding:13px;border:1px solid var(--line);border-radius:13px;background:#15111d}.btn{font-size:13px}.btn:active,nav button:active{transform:scale(.98)}.drop{border:1px dashed #7654a5;border-radius:16px;padding:25px;text-align:center;background:#171220}.drop input{display:none}.file{font-size:13px;color:var(--muted);padding:8px 0;border-bottom:1px solid #30253d}.notice{border-left:3px solid var(--purple);padding:12px 14px;background:#1b1526;border-radius:8px;color:#cfc4df;font-size:13px;line-height:1.5}.hidden{display:none}.foot{text-align:center;color:#756b83;font-size:12px;padding:26px 0}.version{color:#c4a4ff;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">Q</div><div><h1>qreutrayard</h1><div class="sub">BEDROCK CLIENT</div></div></div>
+ <nav><button class="active" data-tab="home">Início</button><button data-tab="packs">Meus Add-ons</button><button data-tab="import">Importar</button><button data-tab="settings">Configurações</button><button data-tab="credits">Créditos</button></nav>
+</div></header>
+<main>
+<section id="home">
+ <div class="hero"><div class="eyebrow">SEU MINECRAFT, DO SEU JEITO</div><h2>Bem-vindo ao qreutrayard.</h2><p>Um espaço para organizar seus pacotes do Minecraft Bedrock, acompanhar sua configuração e acessar instruções de instalação.</p><button class="btn primary" onclick="show('packs')">Ver meus pacotes</button></div>
+ <div class="grid">
+  <div class="card"><div class="eyebrow">VERSÃO</div><h3 class="version">Bedrock 1.26.70</h3><div class="muted">Versão informada para este projeto.</div></div>
+  <div class="card"><div class="eyebrow">PACOTES PRINCIPAIS</div><h3>3 selecionados</h3><div class="muted">Full Grass, Fast Craft + Fast Loot e Vein Miner.</div></div>
+  <div class="card"><div class="eyebrow">VISUAL</div><h3>Roxo + preto</h3><div class="muted">Interface escura e estilo clássico, sem exageros.</div></div>
+ </div>
+ <h3 class="section">Configuração atual</h3><div class="notice">Este painel organiza os pacotes e mostra orientações. Ele não injeta mods no jogo nem ativa pacotes automaticamente.</div>
+</section>
+<section id="packs" class="hidden">
+ <div class="row"><div><div class="eyebrow">BIBLIOTECA</div><h2>Meus Add-ons</h2></div><button class="btn primary" onclick="show('import')">+ Importar</button></div>
+ <div class="packlist" style="margin-top:15px">
+  <div class="packitem"><div class="pack"><div class="packicon">G</div><div><b>Full Grass — Better Grass 1.1</b><small>Pacote de recursos · Textura de grama</small><span class="tag">Selecionado</span></div></div></div>
+  <div class="packitem"><div class="pack"><div class="packicon">FC</div><div><b>Fast Craft + Fast Loot 4.0</b><small>Pacote de recursos · Interface e coleta</small><span class="tag">Selecionado</span></div></div></div>
+  <div class="packitem"><div class="pack"><div class="packicon">V</div><div><b>Ore & Tree & Leaf Vein Miner 2.6</b><small>Pacote enviado pelo usuário · Vein Miner</small><span class="tag">Selecionado para teste</span></div></div></div>
+ </div>
+ <h3 class="section">Ordem sugerida de teste</h3><div class="notice">Ative os pacotes no próprio Minecraft. Se houver conflito visual, teste um pacote de recursos por vez e ajuste a prioridade nas configurações do mundo. Faça uma cópia do mundo antes de testar.</div>
+</section>
+<section id="import" class="hidden">
+ <div class="eyebrow">ADICIONAR ARQUIVOS</div><h2>Importar pacotes</h2><p class="muted">Escolha arquivos .mcpack, .mcaddon ou .zip para adicioná-los à lista desta sessão do navegador.</p>
+ <label class="drop" for="files"><div style="font-size:30px;color:#c5a6ff">＋</div><b>Toque para escolher arquivos</b><p class="muted">.mcpack · .mcaddon · .zip</p><input id="files" type="file" multiple accept=".mcpack,.mcaddon,.zip"></label>
+ <div id="filelist" class="card" style="margin-top:14px"><div class="muted">Nenhum arquivo novo importado nesta sessão.</div></div>
+ <p class="notice" style="margin-top:14px">Importar aqui apenas registra os nomes no painel. Para instalar, abra o arquivo no Android e escolha Minecraft quando o sistema oferecer essa opção.</p>
+</section>
+<section id="settings" class="hidden">
+ <div class="eyebrow">PREFERÊNCIAS</div><h2>Configurações</h2>
+ <div class="card"><div class="row"><b>Plataforma</b><span class="version">Minecraft Bedrock</span></div><div class="row" style="margin-top:14px"><b>Versão do jogo</b><span>1.26.70</span></div><div class="row" style="margin-top:14px"><b>Tema do cliente</b><span>Roxo e preto</span></div></div>
+ <h3 class="section">Aviso sobre conquistas</h3><div class="notice">O comportamento das conquistas depende do Minecraft e do tipo de pacote. O Vein Miner 2.6 foi testado por você e as conquistas continuaram disponíveis naquele mundo; isso não garante o mesmo resultado em todos os mundos ou versões.</div>
+</section>
+<section id="credits" class="hidden">
+ <div class="hero"><div class="logo">Q</div><h2>qreutrayard</h2><p>Cliente comunitário de organização de pacotes para Minecraft Bedrock.</p><div class="eyebrow">CRÉDITOS DO CLIENTE</div><h3>qreutrayard</h3></div>
+ <p class="muted">Os créditos dos add-ons pertencem aos respectivos criadores. Este painel não redistribui os pacotes incluídos.</p>
+</section>
+<div class="foot">qreutrayard · Bedrock Client · Projeto independente</div>
+</main>
+<script>
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+document.getElementById('files').addEventListener('change',e=>{const box=document.getElementById('filelist');box.innerHTML='';[...e.target.files].forEach(f=>{const d=document.createElement('div');d.className='file';d.textContent=f.name+' · '+(f.size/1024).toFixed(1)+' KB';box.appendChild(d)});if(!e.target.files.length)box.textContent='Nenhum arquivo novo importado nesta sessão.'});
+</script>
+</body></html>
